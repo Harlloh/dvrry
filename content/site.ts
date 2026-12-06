@@ -5,7 +5,7 @@
  */
 
 export type Piece = { title: string; src: string; alt: string };
-export type ExpeditionWork = {
+export type ExhibitionWork = {
   name: string;
   label: string;
   /** Bold opening line, optional. */
@@ -20,10 +20,15 @@ export type ExpeditionWork = {
 export const site = {
   name: "Dvrry",
   whatsapp: "https://wa.link/qt235f",
+  mail: "mailto:hello@dvrry.art",
   socials: [
     {
       label: "Instagram",
       href: "https://www.instagram.com/artbydvrry?hvrq=MWdwMnd0dmdlaGdwcA%3D%3D&utm_source=qr",
+    },
+    {
+      label: "WhatsApp",
+      href: "https://wa.link/qt235f",
     },
   ],
   statement: {
@@ -35,7 +40,7 @@ export const site = {
   },
 };
 
-export const expedition = {
+export const exhibition = {
   title: "Exhibition I",
   headline: "Letters, out of the frame.", // TODO
   intro: [
@@ -104,11 +109,11 @@ export const expedition = {
         { title: "Devil", src: "/art/devil.jpg", alt: "The same face with curved brown horns and a cross on its head, on a red canvas." },
       ],
     },
-  ] as ExpeditionWork[],
+  ] as ExhibitionWork[],
 };
 
-/** The hover index in the Works section. Built from the expedition pieces. */
+/** The hover index in the Works section. Built from the exhibition pieces. */
 export type Work = { title: string; meta: string; src: string };
-export const works: Work[] = expedition.works.flatMap((w) =>
+export const works: Work[] = exhibition.works.flatMap((w) =>
   w.pieces.map((p) => ({ title: p.title, meta: w.name, src: p.src }))
 );

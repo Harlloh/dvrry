@@ -1,11 +1,11 @@
 "use client";
 import { createContext, useCallback, useContext, useRef, useState } from "react";
-import { expedition, site } from "@/content/site";
+import { exhibition, site } from "@/content/site";
 
 const ROMAN = ["I", "II", "III", "IV", "V"];
 
 /** Every piece in display order. The index here is what the rest of the page passes to open(). */
-export const flatPieces = expedition.works.flatMap((wk) =>
+export const flatPieces = exhibition.works.flatMap((wk) =>
   wk.pieces.map((p, pi) => ({ wk, p, pi }))
 );
 

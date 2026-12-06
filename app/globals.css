@@ -1,4 +1,4 @@
-/* Layout: one long dark sheet. A tapered blade line (echoing the logo's long stroke) bends toward the pointer in the hero. Works are an index of huge type rows whose letters widen on hover. Expedition is an intro plus a wall of works. */
+/* Layout: one long dark sheet. A tapered blade line (echoing the logo's long stroke) bends toward the pointer in the hero. Works are an index of huge type rows whose letters widen on hover. Exhibition is an intro plus a wall of works. */
 :root {
   --ink: #070706;
   --ink-2: #11110f;
@@ -75,7 +75,7 @@ section { padding-block: clamp(4rem, 9vw, 8rem); }
 .row-thumb { display: none; }
 @media (hover: none), (max-width: 760px) { .plate-float { display: none; } .row .t { font-variation-settings: "wdth" 70, "wght" 500; color: var(--bone); } .row:hover .t { font-variation-settings: "wdth" 70, "wght" 500; } .row .m { display: none; } .row { grid-template-columns: auto minmax(0, 1fr); align-items: center; } .row-thumb { display: block; object-fit: contain; } }
 
-/* expedition */
+/* exhibition */
 .expo { background: var(--bone); color: var(--ink); }
 .expo .label { color: #5b5950; }
 .expo .sec-head { border-color: #c9c5b8; }

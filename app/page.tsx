@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { site, works, expedition } from "@/content/site";
+import { site, works, exhibition } from "@/content/site";
 import { Blade } from "@/components/Blade";
 import { WorksIndex } from "@/components/WorksIndex";
 import { Ticker } from "@/components/Ticker";
@@ -17,7 +17,7 @@ export default function Home() {
           <a className="name" href="#top">{site.name}</a>
           <ul>
             <li><a href="#works">Works</a></li>
-            <li><a href="#expedition">Expedition</a></li>
+            <li><a href="#exhibition">Exhibition</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
@@ -43,16 +43,16 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="expo" id="expedition">
+        <section className="expo" id="exhibition">
           <div className="wrap">
-            <div className="sec-head"><h2>{expedition.title}</h2><span className="label">Opening soon</span></div>
-            <h3>{expedition.headline}</h3>
+            <div className="sec-head"><h2>{exhibition.title}</h2><span className="label">Opening soon</span></div>
+            <h3>{exhibition.headline}</h3>
             <div className="expo-intro">
-              {expedition.intro.map((t) => <p key={t}>{t}</p>)}
+              {exhibition.intro.map((t) => <p key={t}>{t}</p>)}
             </div>
 
             <div className="wall">
-              {expedition.works.map((wk) => {
+              {exhibition.works.map((wk) => {
                 const single = wk.pieces.length === 1;
                 return (
                   <div className="work" key={wk.name}>
@@ -97,8 +97,8 @@ export default function Home() {
 
         <section className="contact" id="contact">
           <div className="wrap">
-            <span className="label">Commissions, press, and expedition enquiries</span><br />
-            <a className="contact-link" href={site.whatsapp}>Message on WhatsApp</a>
+            <span className="label">Commissions, press, and exhibition enquiries</span><br />
+            <a className="contact-link" href={site.mail}>Email us</a>
             <div className="socials">
               {site.socials.map((s) => <a key={s.label} href={s.href}>{s.label}</a>)}
             </div>

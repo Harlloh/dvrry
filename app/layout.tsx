@@ -5,7 +5,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Dvrry",
-  description: "Portfolio of the artist Dvrry, and details of Expedition I.",
+  description: "Portfolio of the artist Dvrry, and details of Exhibition I.",
   openGraph: { title: "Dvrry", description: "Portfolio of the artist Dvrry.", type: "website" },
 };
 
