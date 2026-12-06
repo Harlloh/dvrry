@@ -7,7 +7,9 @@
 export type Piece = { title: string; src: string; alt: string };
 export type ExhibitionWork = {
   name: string;
+  slug: string;
   label: string;
+  cover?: string;
   /** Bold opening line, optional. */
   lead?: string;
   /** Spec rows shown above the write-up. */
@@ -34,7 +36,7 @@ export const site = {
   statement: {
     heading: "The line comes first. Everything else follows it.",
     body: [
-      "Dvrry is a multidisciplinary artist whose practice explores human experiences, emotions, spirituality, and the relationship between reality and imagination. Working across different mediums, his approach is driven by intuition, curiosity, and a continuous desire to explore ideas, challenge perspectives, and find meaning through creative expression. ZHis work is an ongoing exploration of self, existence, and the world around him.",
+      "Dvrry is a multidisciplinary artist whose practice explores human experiences, emotions, spirituality, and the relationship between reality and imagination. Working across different mediums, his approach is driven by intuition, curiosity, and a continuous desire to explore ideas, challenge perspectives, and find meaning through creative expression.",
       "His work is an ongoing exploration of self, existence, and the world around him.",
     ],
   },
@@ -49,6 +51,7 @@ export const exhibition = {
   works: [
     {
       name: "Never Give Up (N.G.U.)",
+      slug: "never-give-up",
       label: "Single piece",
       details: [
         ["Medium", "Acrylic on canvas"],
@@ -70,13 +73,15 @@ export const exhibition = {
       ],
     },
     {
-      name: "Headspace I–III",
+      name: "Headspace I-III",
+      slug: "headspace",
+      cover: "/art/headspace.jpg",
       label: "Three pieces",
       details: [
         ["Medium", "Fine art paper print"],
         ["Dimensions", "16 x 20 inches"],
         ["Year", "2026"],
-        ["Price", "$100 each"],
+        ["Price", "Available on demand"],
       ],
       writeUp: [
         "Headspace is a psychological exploration of the human mind through three states: Anxiety, Introspection and Melancholy. The collection examines the complexities of our inner experiences, exploring how thoughts, emotions and self-reflection shape our perception of ourselves and the world around us.",
@@ -89,14 +94,16 @@ export const exhibition = {
       ],
     },
     {
-      name: "Salvation I–III",
+      name: "Salvation I-III",
+      slug: "salvation",
+      cover: "/art/salvation.jpg",
       label: "Three pieces",
       lead: "Gods, men, demons... We all need salvation.",
       details: [
         ["Medium", "Acrylic on canvas"],
         ["Dimensions", "16 x 20 inches"],
         ["Year", "2026"],
-        ["Price", "$200 each"],
+        ["Price", "Available on demand"],
       ],
       writeUp: [
         "Three identities, three manifestations, united by a common symbol. The collection explores three forces that influence the world: divinity, represented by the Halo; humanity, represented by the Cross, caught between both forces; and darkness, represented by the Devil. Together, they explore the relationship between divinity, darkness, faith and redemption, questioning the boundaries between good and evil, the sacred and the profane.",
@@ -111,9 +118,3 @@ export const exhibition = {
     },
   ] as ExhibitionWork[],
 };
-
-/** The hover index in the Works section. Built from the exhibition pieces. */
-export type Work = { title: string; meta: string; src: string };
-export const works: Work[] = exhibition.works.flatMap((w) =>
-  w.pieces.map((p) => ({ title: p.title, meta: w.name, src: p.src }))
-);

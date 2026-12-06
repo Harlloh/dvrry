@@ -1,15 +1,12 @@
 import Image from "next/image";
-import { site, works, exhibition } from "@/content/site";
+import Link from "next/link";
+import { site, exhibition } from "@/content/site";
 import { Blade } from "@/components/Blade";
 import { WorksIndex } from "@/components/WorksIndex";
 import { Ticker } from "@/components/Ticker";
 import { ViewerProvider } from "@/components/ViewerProvider";
-import { OpenButton } from "@/components/OpenButton";
-
-const ROMAN = ["I", "II", "III", "IV", "V"];
 
 export default function Home() {
-  let flat = 0; // index of each piece across all works, shared with the viewer
   return (
     <ViewerProvider>
       <div className="wrap">
@@ -39,7 +36,7 @@ export default function Home() {
         <section id="works" style={{ paddingTop: 0 }}>
           <div className="wrap">
             <div className="sec-head"><h2>Works</h2><span className="label">Select a work to view it</span></div>
-            <WorksIndex works={works} />
+            <WorksIndex />
           </div>
         </section>
 
@@ -51,36 +48,20 @@ export default function Home() {
               {exhibition.intro.map((t) => <p key={t}>{t}</p>)}
             </div>
 
-            <div className="wall">
-              {exhibition.works.map((wk) => {
-                const single = wk.pieces.length === 1;
-                return (
-                  <div className="work" key={wk.name}>
-                    <div className="work-head"><h4>{wk.name}</h4><span className="label">{wk.label}</span></div>
-                    <div className={`work-body${single ? " single" : ""}`}>
-                      <div className={`work-imgs${single ? "" : " triptych"}`}>
-                        {wk.pieces.map((pc, k) => (
-                          <figure key={pc.src}>
-                            <OpenButton index={flat++} label={pc.title}>
-                              <span className="slot">
-                                <Image src={pc.src} alt={pc.alt} fill sizes="(max-width: 560px) 100vw, (max-width: 860px) 33vw, 420px" />
-                              </span>
-                            </OpenButton>
-                            <figcaption><span>{single ? pc.title : `${ROMAN[k]}. ${pc.title}`}</span></figcaption>
-                          </figure>
-                        ))}
-                      </div>
-                      <div className="writeup">
-                        {wk.lead && <p className="lead">{wk.lead}</p>}
-                        <dl className="specs">
-                          {wk.details.map(([k, v]) => (<div key={k}><dt>{k}</dt><dd>{v}</dd></div>))}
-                        </dl>
-                        {wk.writeUp.map((t) => <p key={t}>{t}</p>)}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
+            <div className="exhibition-index">
+              {exhibition.works.map((wk, index) => (
+                <Link className="exhibition-card" href={`/works/${wk.slug}`} key={wk.name}>
+                  <span className="exhibition-number">0{index + 1}</span>
+                  <span className="exhibition-thumb">
+                    <Image src={wk.cover ?? wk.pieces[0].src} alt="" fill sizes="(max-width: 760px) 100vw, 33vw" />
+                  </span>
+                  <span className="exhibition-card-copy">
+                    <span className="label">{wk.label}</span>
+                    <h4>{wk.name}</h4>
+                    <span className="exhibition-open">Explore work <span aria-hidden="true">↗</span></span>
+                  </span>
+                </Link>
+              ))}
             </div>
           </div>
         </section>

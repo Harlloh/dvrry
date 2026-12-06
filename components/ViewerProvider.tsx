@@ -1,5 +1,6 @@
 "use client";
 import { createContext, useCallback, useContext, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { exhibition, site } from "@/content/site";
 
 const ROMAN = ["I", "II", "III", "IV", "V"];
@@ -18,7 +19,8 @@ export function ViewerProvider({ children }: { children: React.ReactNode }) {
   const n = flatPieces.length;
 
   const open = useCallback((i: number) => {
-    setCur(((i % n) + n) % n);
+    // Commit the selected artwork before the native dialog becomes visible.
+    flushSync(() => setCur(((i % n) + n) % n));
     if (dlg.current && !dlg.current.open) dlg.current.showModal();
   }, [n]);
 
@@ -41,9 +43,19 @@ export function ViewerProvider({ children }: { children: React.ReactNode }) {
       >
         <div className="viewer-grid">
           <div className="viewer-img">
-            {/* Plain img: the viewer wants the full-size file, not a resized one */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={p.src} alt={p.alt} />
+            {flatPieces.map(({ p: piece }, index) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={piece.src}
+                src={piece.src}
+                alt={piece.alt}
+                hidden={index !== cur}
+                loading="eager"
+                fetchPriority="low"
+                width={1200}
+                height={1607}
+              />
+            ))}
           </div>
           <div className="viewer-info">
             <div>
