@@ -183,7 +183,9 @@ dialog.viewer::backdrop { background: rgba(45,44,40,.45); }
 .detail-piece.single-piece { grid-column: 1 / -1; width: 100%; max-width: 720px; justify-self: center; }
 .detail-image { position: relative; width: 100%; aspect-ratio: 1792 / 2400; background: #efeee8; overflow: hidden; }
 .detail-image img { object-fit: cover; }
-.detail-piece figcaption { display: flex; justify-content: space-between; gap: 1rem; padding-top: .6rem; font: 500 .78rem var(--display); letter-spacing: .04em; }
+.detail-piece figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-block: .7rem .25rem; }
+.detail-piece figcaption span:first-child { font: 700 1.2rem/1.2 var(--display); font-variation-settings: "wdth" 110, "wght" 700; }
+.detail-piece figcaption span:nth-child(2) { color: var(--ash); font: 500 .8rem/1.2 var(--display); letter-spacing: .04em; }
 .work-detail-story { display: grid; grid-template-columns: minmax(15rem, .8fr) 1.3fr; gap: clamp(2rem, 8vw, 8rem); padding-block: clamp(3rem, 7vw, 6rem); }
 .detail-specs { margin: 0; align-self: start; border-top: 1px solid var(--rule); }
 .detail-specs div { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1rem; padding-block: .85rem; border-bottom: 1px solid var(--rule); }
