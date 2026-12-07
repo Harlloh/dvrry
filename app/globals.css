@@ -151,6 +151,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
 .row { cursor: zoom-in; }
 dialog.viewer { background: var(--ink); color: var(--bone); border: 1px solid #2d2c26; padding: 0; width: min(1120px, 96vw); max-width: none; max-height: 94vh; overflow: auto; }
 html:has(dialog.viewer[open]) { overflow: hidden; }
+.viewer-close { display: grid; place-items: center; margin-left: auto; width: 44px; height: 44px; padding: 0; border: 0; background: var(--ink); color: var(--bone); font: 2rem/1 var(--display); cursor: pointer; }
+.viewer-close:focus-visible { outline: 2px solid var(--verdigris); outline-offset: -3px; }
 dialog.viewer::backdrop { background: rgba(45,44,40,.45); }
 .viewer-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
 .viewer-grid > * { min-width: 0; }

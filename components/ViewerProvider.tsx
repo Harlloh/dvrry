@@ -41,6 +41,14 @@ export function ViewerProvider({ children }: { children: React.ReactNode }) {
           if (e.key === "ArrowRight") go(1);
         }}
       >
+        <button
+          className="viewer-close"
+          type="button"
+          aria-label="Close artwork viewer"
+          onClick={() => dlg.current?.close()}
+        >
+          <span aria-hidden="true">×</span>
+        </button>
         <div className="viewer-grid">
           <div className="viewer-img">
             {otherWorks.map((piece, index) => (
