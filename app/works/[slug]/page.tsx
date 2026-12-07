@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { exhibition, site } from "@/content/site";
+import { exhibition } from "@/content/site";
+import { WorkEnquiry } from "@/components/WorkEnquiry";
 
 const ROMAN = ["I", "II", "III", "IV", "V"];
 
@@ -87,9 +88,7 @@ export default async function WorkPage({
           </dl>
           <div className="detail-copy">
             {work.writeUp.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-            <a className="detail-enquiry" href={site.whatsapp} target="_blank" rel="noopener noreferrer">
-              Enquire about this work ↗
-            </a>
+            <WorkEnquiry title={work.name} />
           </div>
         </section>
 

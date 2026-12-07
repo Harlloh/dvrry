@@ -13,8 +13,8 @@ export default function Home() {
         <nav aria-label="Primary">
           <a className="name" href="#top">{site.name}</a>
           <ul>
-            <li><a href="#works">Works</a></li>
             <li><a href="#exhibition">Exhibition</a></li>
+            <li><a href="#works">Other Works</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
@@ -33,21 +33,9 @@ export default function Home() {
       <Ticker />
 
       <main>
-        <section id="works" style={{ paddingTop: 0 }}>
-          <div className="wrap">
-            <div className="sec-head"><h2>Works</h2><span className="label">Select a work to view it</span></div>
-            <WorksIndex />
-          </div>
-        </section>
-
         <section className="expo" id="exhibition">
           <div className="wrap">
             <div className="sec-head"><h2>{exhibition.title}</h2><span className="label">Opening soon</span></div>
-            <h3>{exhibition.headline}</h3>
-            <div className="expo-intro">
-              {exhibition.intro.map((t) => <p key={t}>{t}</p>)}
-            </div>
-
             <div className="exhibition-index">
               {exhibition.works.map((wk, index) => (
                 <Link className="exhibition-card" href={`/works/${wk.slug}`} key={wk.name}>
@@ -57,12 +45,19 @@ export default function Home() {
                   </span>
                   <span className="exhibition-card-copy">
                     <span className="label">{wk.label}</span>
-                    <h4>{wk.name}</h4>
+                    <h3>{wk.name}</h3>
                     <span className="exhibition-open">Explore work <span aria-hidden="true">↗</span></span>
                   </span>
                 </Link>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section id="works">
+          <div className="wrap">
+            <div className="sec-head"><h2>Other Works</h2><span className="label">Select a work to view it</span></div>
+            <WorksIndex />
           </div>
         </section>
 

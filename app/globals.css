@@ -63,9 +63,6 @@ section { padding-block: clamp(4rem, 9vw, 8rem); }
 .expo { background: #f5f3ee; color: var(--bone); }
 .expo .label { color: #5b5950; }
 .expo .sec-head { border-color: #c9c5b8; }
-.expo h3 { margin: clamp(2rem, 5vw, 4rem) 0 0; font-family: var(--display); font-variation-settings: "wdth" 120, "wght" 850; font-size: clamp(3.2rem, 13vw, 12rem); line-height: .92; letter-spacing: -.01em; text-wrap: balance; }
-.expo-intro { margin-top: clamp(2rem, 4vw, 3.5rem); }
-.expo p { margin: 0 0 1.25rem; max-width: 52ch; font-size: 1.2rem; }
 .wall { display: grid; gap: clamp(3rem, 6vw, 5.5rem); margin-top: clamp(2.5rem, 5vw, 4.5rem); }
 .exhibition-index { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(2.5rem, 5vw, 4.5rem); }
 .exhibition-card { display: grid; grid-template-rows: auto minmax(12rem, 18vw) auto; min-width: 0; min-height: 100%; background: var(--ink); border: 1px solid #d8d4c7; color: var(--bone); transition: transform .25s ease, box-shadow .25s ease; }
@@ -74,7 +71,7 @@ section { padding-block: clamp(4rem, 9vw, 8rem); }
 .exhibition-thumb { position: relative; min-height: 12rem; margin: 1rem; background: #efeee8; }
 .exhibition-thumb img { object-fit: cover; }
 .exhibition-card-copy { display: grid; align-content: space-between; gap: 1.25rem; border-top: 1px solid #d8d4c7; padding: 1.25rem 1rem 1rem; }
-.exhibition-card h4 { margin: 0; font: 850 clamp(1.7rem, 3vw, 2.6rem)/.95 var(--display); font-variation-settings: "wdth" 125, "wght" 850; }
+.exhibition-card h3 { margin: 0; font: 850 clamp(1.7rem, 3vw, 2.6rem)/.95 var(--display); font-variation-settings: "wdth" 125, "wght" 850; }
 .exhibition-open { font: 500 .9rem var(--display); text-decoration: underline; text-underline-offset: .22em; }
 .work { min-width: 0; }
 .work-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-top: 1px solid var(--rule); padding-top: .75rem; margin-bottom: 1rem; flex-wrap: wrap; }
@@ -163,7 +160,9 @@ dialog.viewer::backdrop { background: rgba(45,44,40,.45); }
 .viewer-info h3 { margin: 0; font-family: var(--display); font-variation-settings: "wdth" 125, "wght" 850; font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1; }
 .viewer-info .specs { border-color: var(--rule); }
 .viewer-info .specs dt { color: var(--ash); }
-.viewer-enquiry { display: inline-block; margin-top: 1rem; text-decoration: underline; text-underline-offset: .25em; }
+.work-enquiry { margin-top: 3.25rem; }
+.enquiry-links { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+.enquiry-links a { padding-block: .5rem; font-family: var(--display); text-decoration: underline; text-underline-offset: .25em; }
 .viewer-nav { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; }
 .viewer-nav button { font: inherit; font-family: var(--display); font-variation-settings: "wdth" 100, "wght" 600; font-size: .85rem; letter-spacing: .06em; background: transparent; color: var(--bone); border: 1px solid #4a483e; padding: .6rem 1rem; cursor: pointer; }
 .viewer-nav button:hover { background: var(--bone); color: var(--ink); }
@@ -193,7 +192,6 @@ dialog.viewer::backdrop { background: rgba(45,44,40,.45); }
 .detail-specs dd { margin: 0; }
 .detail-copy { max-width: 70ch; }
 .detail-copy p { margin: 0 0 1.25rem; font-size: clamp(1.1rem, 1.8vw, 1.35rem); }
-.detail-enquiry { display: inline-block; margin-top: 1.25rem; font: 700 clamp(1.2rem, 2.5vw, 2rem) var(--display); border-bottom: 2px solid var(--verdigris); }
 .work-detail-pagination { display: grid; grid-template-columns: 1fr 1fr; border-block: 1px solid var(--rule); margin-top: clamp(2rem, 5vw, 5rem); }
 .work-detail-pagination a { display: grid; gap: .4rem; padding-block: 1.25rem; }
 .work-detail-pagination a:last-child { border-left: 1px solid var(--rule); padding-left: 1.5rem; text-align: right; }

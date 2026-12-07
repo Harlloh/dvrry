@@ -44,10 +44,6 @@ export const site = {
 
 export const exhibition = {
   title: "Exhibition I",
-  headline: "Letters, out of the frame.", // TODO
-  intro: [
-    "A first solo showing of new work. Three works, one room, and a route through it that is meant to be read slowly, one piece at a time.",
-  ],
   works: [
     {
       name: "Never Give Up (N.G.U.)",
@@ -118,3 +114,26 @@ export const exhibition = {
     },
   ] as ExhibitionWork[],
 };
+
+export const otherWorks = [
+  {
+    title: "Halo of Stars", src: "/art/halo-of-stars.png",
+    alt: "A star-speckled silhouette in yellow beneath a gold halo on grey canvas.",
+    medium: "Acrylic on canvas", year: "2026", dimensions: "16 x 20 inches", price: "Available on demand",
+  },
+  {
+    title: "Hall of Thoughts", src: "/art/hall-of-thoughts.jpg",
+    alt: "A crowd of faces, symbols and handwritten phrases surrounding a long-necked figure.",
+    medium: "Acrylic marker on paper", year: "2025",
+  },
+  {
+    title: "Witnessing", src: "/art/witnessing.png",
+    alt: "A pink-haired figure surrounded by circular mirrors and red handprints on green.",
+    medium: "Mixed media on paper", year: "2026",
+  },
+  {
+    title: "Obscura", src: "/art/obscura.jpg",
+    alt: "A dark figure edged in red painted over a newspaper page of classified notices.",
+    medium: "Mixed media on paper", year: "2026",
+  },
+];
