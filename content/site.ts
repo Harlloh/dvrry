@@ -66,7 +66,7 @@ export const exhibition = {
       ],
       pieces: [
         {
-          title: "N.G.U.",
+          title: "Never Give Up (N.G.U.)",
           src: "/art/ngu.jpg",
           alt: "A painted chess game screen. A halo-crowned white king sits alone on the bottom row, and the banner reads 'Your opponent quit...'.",
         },
@@ -106,8 +106,8 @@ export const exhibition = {
         ["Price", "Available on demand"],
       ],
       writeUp: [
-        "Three identities, three manifestations, united by a common symbol. The collection explores three forces that influence the world: divinity, represented by the Halo; humanity, represented by the Cross, caught between both forces; and darkness, represented by the Devil. Together, they explore the relationship between divinity, darkness, faith and redemption, questioning the boundaries between good and evil, the sacred and the profane.",
-        "The cross appears on every figure, challenging the notion that salvation belongs exclusively to the righteous or the divine.",
+        "Three identities, three manifestations, united by a common symbol. The collection explores three forces that shape the world: divinity, represented by the Halo; humanity, represented by the Cross, caught between both forces; and darkness, represented by the Devil. Together, they question the boundaries between good and evil, the sacred and the profane, faith and redemption.",
+        "The Cross appears on every figure, challenging the idea that salvation belongs only to the righteous or divine.",
         "Perhaps nobody is beyond salvation. Perhaps nobody is above needing it.",
       ],
       pieces: [
