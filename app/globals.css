@@ -167,7 +167,17 @@ dialog.viewer::backdrop { background: rgba(45,44,40,.45); }
 .viewer-nav button { font: inherit; font-family: var(--display); font-variation-settings: "wdth" 100, "wght" 600; font-size: .85rem; letter-spacing: .06em; background: transparent; color: var(--bone); border: 1px solid #4a483e; padding: .6rem 1rem; cursor: pointer; }
 .viewer-nav button:hover { background: var(--bone); color: var(--ink); }
 .viewer-nav .count-note { margin-left: auto; color: var(--ash); font-size: .85rem; }
-@media (max-width: 760px) { .viewer-grid { grid-template-columns: 1fr; } .viewer-img img { max-height: 70vh; } }
+@media (max-width: 760px) {
+  dialog.viewer {
+    --viewer-top: max(1rem, env(safe-area-inset-top));
+    --viewer-bottom: max(1rem, env(safe-area-inset-bottom));
+    margin: var(--viewer-top) auto auto;
+    max-height: calc(100svh - var(--viewer-top) - var(--viewer-bottom));
+    overscroll-behavior: contain;
+  }
+  .viewer-grid { grid-template-columns: 1fr; }
+  .viewer-img img { height: 52svh; }
+}
 
 /* Work detail routes */
 .detail-nav { border-bottom: 1px solid var(--rule); }

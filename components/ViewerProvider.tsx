@@ -15,10 +15,16 @@ export function ViewerProvider({ children }: { children: React.ReactNode }) {
   const open = useCallback((i: number) => {
     // Commit the selected artwork before the native dialog becomes visible.
     flushSync(() => setCur(((i % n) + n) % n));
-    if (dlg.current && !dlg.current.open) dlg.current.showModal();
+    const dialog = dlg.current;
+    if (!dialog) return;
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
   }, [n]);
 
-  const go = (d: number) => setCur((c) => (c + d + n) % n);
+  const go = (d: number) => {
+    flushSync(() => setCur((c) => (c + d + n) % n));
+    if (dlg.current) dlg.current.scrollTop = 0;
+  };
   const p = otherWorks[cur];
 
   return (
