@@ -34,6 +34,7 @@ export function ViewerProvider({ children }: { children: React.ReactNode }) {
         ref={dlg}
         className="viewer"
         aria-label="Artwork viewer"
+        autoFocus
         onClick={(e) => { if (e.target === dlg.current) dlg.current?.close(); }}
         onKeyDown={(e) => {
           if (e.key === "ArrowLeft") go(-1);

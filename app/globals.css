@@ -150,6 +150,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
 @media (min-width: 861px) { .work-imgs.triptych figure:nth-child(2) { margin-top: clamp(2rem, 6vw, 6rem); } }
 .row { cursor: zoom-in; }
 dialog.viewer { background: var(--ink); color: var(--bone); border: 1px solid #2d2c26; padding: 0; width: min(1120px, 96vw); max-width: none; max-height: 94vh; overflow: auto; }
+html:has(dialog.viewer[open]) { overflow: hidden; }
 dialog.viewer::backdrop { background: rgba(45,44,40,.45); }
 .viewer-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
 .viewer-grid > * { min-width: 0; }
@@ -169,7 +170,7 @@ dialog.viewer::backdrop { background: rgba(45,44,40,.45); }
 .viewer-nav .count-note { margin-left: auto; color: var(--ash); font-size: .85rem; }
 @media (max-width: 760px) {
   dialog.viewer {
-    --viewer-top: max(1rem, env(safe-area-inset-top));
+    --viewer-top: calc(1.5rem + env(safe-area-inset-top));
     --viewer-bottom: max(1rem, env(safe-area-inset-bottom));
     margin: var(--viewer-top) auto auto;
     max-height: calc(100svh - var(--viewer-top) - var(--viewer-bottom));
