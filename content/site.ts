@@ -22,7 +22,7 @@ export type ExhibitionWork = {
 export const site = {
   name: "Dvrry",
   whatsapp: "https://wa.link/qt235f",
-  mail: "mailto:hello@dvrry.art",
+  mail: "mailto:durryopeyemi@gmail.com",
   socials: [
     {
       label: "Instagram",
